@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Die perfekte Wolken Pizza</title>
+	<style>
+		/* Grund + pinker Rahmen um die Seite */
+		body {
+			font-family: Arial, sans-serif;
+			line-height: 1.6;
+			margin: 0;
+			padding: 0;
+			border: 12px solid #FFC0CB; /* pinker Rahmen */
+			background: linear-gradient(180deg, rgba(0,102,178,0.04), rgba(20,63,115,0.02)), url('pizza-background.jpg') no-repeat center top;
+			background-size: cover;
+			color: #333;
+			box-sizing: border-box;
+		}
+
+		/* Header / Footer: rosa Balken mit dekorativen Emojis */
+		header, footer {
+			background: #FFC0CB; /* rosa */
+			color: #fff;
+			padding: 18px 12px;
+			text-align: center;
+			position: relative;
+			overflow: visible;
+		}
+		/* dekorative Emojis innerhalb rosa Bereich */
+		.header-emojis, .footer-emojis {
+			position: absolute;
+			inset: 0;
+			pointer-events: none;
+		}
+		.header-emojis span, .footer-emojis span {
+			position: absolute;
+			font-size: 22px;
+			opacity: 0.95;
+		}
+		.header-emojis .c1 { left: 8px; top: 10px; }
+		.header-emojis .c2 { left: 60px; top: 4px; }
+		.header-emojis .p1 { right: 16px; top: 8px; }
+		.header-emojis .p2 { right: 80px; top: 2px; }
+
+		.footer-emojis .c1 { left: 20px; bottom: 8px; }
+		.footer-emojis .p1 { right: 20px; bottom: 6px; }
+		.footer-emojis .p2 { right: 80px; bottom: 10px; }
+
+		main {
+			padding: 22px;
+			background: rgba(255,255,255,0.98); /* weißer Inhaltsbereich */
+			color: #333;
+			border-radius: 12px;
+			margin: 20px auto;
+			max-width: 980px;
+			box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+		}
+
+		/* Überschriften: jetzt weiße Balken mit schwarzer Schrift */
+		h1.section-title {
+			display: block;
+			background: #ffffff; /* weiß */
+			color: #000000; /* schwarz */
+			padding: 12px 16px;
+			border-radius: 8px;
+			box-shadow: 0 4px 12px rgba(20,63,115,0.08);
+			font-size: 1.5rem;
+			margin: 0 0 18px 0;
+			text-align: center;
+		}
+		h2 {
+			background: #ffffff; /* weiß */
+			color: #000000; /* schwarz */
+			display: inline-block;
+			padding: 8px 12px;
+			border-radius: 6px;
+			margin: 16px 0 10px 0;
+			box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+		}
+		h3 {
+			background: #ffffff; /* weiß */
+			color: #000000; /* schwarz */
+			display: inline-block;
+			padding: 6px 10px;
+			border-radius: 6px;
+			margin: 12px 0;
+		}
+
+		/* Zutatenlisten: keine Emojis vor Einträgen */
+		ul { margin: 10px 0 20px 18px; padding: 0; }
+		ul li { margin: 6px 0; }
+
+		/* Schritte: leichte Ikons weiter oben erlaubt (nicht vor Zutaten) */
+		.step { margin: 10px 0 16px; }
+
+			/* dekorative Emoji-Elemente (fest positioniert, außerhalb Zutaten) */
+		.decor-top-left { position: fixed; left: 8px; top: 120px; font-size: 28px; opacity: 0.9; pointer-events: none; }
+		.decor-top-right { position: fixed; right: 8px; top: 120px; font-size: 30px; opacity: 0.95; pointer-events: none; }
+
+		.flying-pizza {
+			position: absolute;
+			left: 50%;
+			top: -32px;
+			transform: translateX(-50%) rotate(-8deg);
+			font-size: 48px;
+			pointer-events: none;
+			z-index: 30;
+			animation: floatPizza 4s ease-in-out infinite;
+		}
+		@keyframes floatPizza {
+			0% { transform: translateX(-50%) translateY(0) rotate(-8deg); }
+			50% { transform: translateX(-50%) translateY(-10px) rotate(6deg); }
+			100% { transform: translateX(-50%) translateY(0) rotate(-8deg); }
+		}
+
+		@media (max-width:600px) {
+			main { margin: 12px; padding: 16px; }
+			h1.section-title { font-size: 1.2rem; }
+			.header-emojis span, .footer-emojis span { font-size: 18px; }
+		}
+	</style>
+</head>
+<body>
+	<header>
+		<h1 class="section-title">Die perfekte Wolken Pizza</h1>
+
+		<!-- mehrere Pizzen und Wolken als Dekoration auf dem rosa Header -->
+		<div class="header-emojis" aria-hidden="true">
+			<span class="c1">☁️</span>
+			<span class="c2">☁️</span>
+			<span class="p1">🍕</span>
+			<span class="p2">🍕</span>
+		</div>
+		<div class="flying-pizza" aria-hidden="true">🍕</div>
+	</header>
+
+	<!-- zusätzliche dekorative Emojis (sichtbar, nicht vor Zutaten) -->
+	<div class="decor-top-left" aria-hidden="true">☁️ ☁️</div>
+	<div class="decor-top-right" aria-hidden="true">🍕 🍕</div>
+
+	<main>
+		<!-- klare Abgrenzung: Teig vs Belag -->
+		<h2>Zutaten für den Teig</h2>
+		<ul>
+			<li>500 g Pizzamehl (Tipo 00)</li>
+			<li>300 ml Wasser (lauwarm)</li>
+			<li>10 g Salz</li>
+			<li>10 g Zucker</li>
+			<li>20 g Olivenöl</li>
+			<li>20 g frische Hefe</li>
+		</ul>
+
+		<h2>Zutaten für den Belag</h2>
+		<ul>
+			<li>Tomatensauce</li>
+			<li>Fior di Latte</li>
+			<li>Artischocken</li>
+			<li>Oliven</li>
+			<li>Peperoni</li>
+			<li>Mais</li>
+			<li>Zwiebel</li>
+			<li>Rucola (frisch)</li>
+			<li>Burrata (zum Nachlegen)</li>
+		</ul>
+
+		<h3>Teig herstellen</h3>
+		<p class="step">Mehl und Salz in die Schüssel geben. Die frische Hefe im lauwarmen Wasser auflösen, Zucker hinzufügen, dann Olivenöl dazugeben. Flüssigkeit zur Mehlmischung geben und 8–10 Minuten zu einem glatten, elastischen Teig kneten.</p>
+
+		<h3>Teig ruhen &amp; reifen</h3>
+		<p class="step">Den Teig mit einem feuchten Tuch abdecken. Raumtemperatur: ~2 Stunden, bis das Volumen sich deutlich vergrößert. Alternativ: 24 Stunden kaltgare im Kühlschrank für intensiveren Geschmack. Vor dem Formen 30–60 Minuten akklimatisieren lassen.</p>
+
+		<h3>Teig ausziehen</h3>
+		<p class="step">Auf einer bemehlten Fläche mit den Fingerspitzen vom Zentrum nach außen arbeiten, um Luft in der Kruste zu behalten. Nicht mit dem Nudelholz platt walzen.</p>
+
+		<h3>Belegen</h3>
+		<p class="step">Den ausgezogenen Boden dünn mit Tomatensauce bestreichen, Fior di Latte und gewünschte Beläge verteilen. Nach dem Backen Rucola und Burrata frisch dazugeben.</p>
+
+		<h3>Backen</h3>
+		<p class="step">Backofen sehr heiß vorheizen (250–300 °C) oder Pizzastein verwenden. 8–12 Minuten backen, bis die Kruste aufgeht und goldbraun ist.</p>
+
+	</main>
+
+	<footer>
+		<p style="margin:8px 0; color:#143F73;">Guten Appetit! 🍕 ☁️ &nbsp; &copy; 2023 Die perfekte Wolken Pizza</p>
+
+		<div class="footer-emojis" aria-hidden="true">
+			<span class="c1">☁️</span>
+			<span class="p1">🍕</span>
+			<span class="p2">🍕</span>
+		</div>
+	</footer>
+</body>
+</html>
